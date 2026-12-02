@@ -44,6 +44,7 @@ def init_db():
         )
         """
     )
+    print("Reached here")
     return conn
 
 
@@ -102,21 +103,21 @@ def main():
             continue
         print(f"- fetching {source}")
         rows = fetch_feed(source, url)
-        before = conn.total_changes
-        conn.executemany(
-            """
-            INSERT OR IGNORE INTO articles
-                (source, title, link, summary, published, fetched_at)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
-            rows,
-        )
-        conn.commit()
-        new = conn.total_changes - before
-        total_new += new
-        print(f"  {len(rows)} in feed, {new} new")
-    count = conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
-    print(f"\nDone. {total_new} new articles, {count} total in database.")
+    #     before = conn.total_changes
+    #     conn.executemany(
+    #         """
+    #         INSERT OR IGNORE INTO articles
+    #             (source, title, link, summary, published, fetched_at)
+    #         VALUES (?, ?, ?, ?, ?, ?)
+    #         """,
+    #         rows,
+    #     )
+    #     conn.commit()
+    #     new = conn.total_changes - before
+    #     total_new += new
+    #     print(f"  {len(rows)} in feed, {new} new")
+    # count = conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0]
+    # print(f"\nDone. {total_new} new articles, {count} total in database.")
     conn.close()
 
 

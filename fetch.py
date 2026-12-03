@@ -103,6 +103,8 @@ def main():
             continue
         print(f"- fetching {source}")
         rows = fetch_feed(source, url)
+        print(rows)
+        print(" ")
     #     before = conn.total_changes
     #     conn.executemany(
     #         """

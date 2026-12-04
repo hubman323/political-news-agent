@@ -74,12 +74,21 @@ def fetch_feed(source, url):
     if feed.bozo and not feed.entries:
         print(f"  ! could not read feed: {source} ({url})")
         return []
+    # print(feed)
     rows = []
+    # entries are an array of articles
+    count = 0
     for entry in feed.entries:
+        # print(clean_text(entry.get("summary")))
+        # print("")
         title = clean_text(entry.get("title"))
+        # print(title)
+        # print("")
         link = entry.get("link")
         if not title or not link:
             continue
+        # Not all of the articles have summaries
+        # All articles have titles
         rows.append(
             (
                 source,
@@ -97,14 +106,17 @@ def main():
     conn = init_db()
     total_new = 0
     for feed in load_feeds():
+        # print(feed)
         source, url = feed["source"], feed["url"]
         if "example.com" in url:
             print(f"- skipping placeholder: {source}")
             continue
         print(f"- fetching {source}")
         rows = fetch_feed(source, url)
-        print(rows)
-        print(" ")
+        # print(rows[0])
+        # print("")
+        # print(rows[1])
+        # What should I put in the table?
     #     before = conn.total_changes
     #     conn.executemany(
     #         """

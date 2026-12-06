@@ -79,11 +79,22 @@ def fetch_feed(source, url):
     # entries are an array of articles
     count = 0
     for entry in feed.entries:
+        pretty_json = json.dumps(entry, indent=4)
+        # print(pretty_json)
+        # A lot of CNN articles don't have summaries
+        # All of the Fox News articles have summaries
+        # A lot of Politico articles don't have summaries
+        # All of The Washington Post articles have summaries
+        if not clean_text(entry.get("summary")):
+            print("empty")
+        else:
+            print(clean_text(entry.get("summary")))
+        # print("")
         # print(clean_text(entry.get("summary")))
         # print("")
         title = clean_text(entry.get("title"))
-        # print(title)
-        # print("")
+        print(title)
+        print("")
         link = entry.get("link")
         if not title or not link:
             continue

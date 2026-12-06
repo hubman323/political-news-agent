@@ -1,6 +1,6 @@
 {
   "feeds": [
-    {"source": "Outlet 1 (wire service) CNN, can change these rss feeds", "url": "https://rss.app/feeds/oAYouOx4E4hygN1G.xml"},
+    {"source": "Outlet 1 (wire service) CNN, can change these rss feeds", "url": "https://feeds.washingtonpost.com/rss/politics"},
     {"source": "Outlet 2 (center) The Washington Post   Something makes this one take a while to get the articles", "url": "https://example.com/replace-with-real-politics-rss-3"},
     {"source": "Outlet 3 (left-leaning) Politico", "url": "https://example.com/replace-with-real-politics-rss-3"},
     {"source": "Outlet 4 (right-leaning) Fox News", "url": "https://example.com/replace-with-real-politics-rss-3"}
